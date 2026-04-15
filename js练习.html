@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>JavaScript基础练习</title>
+    <style>
+        body { font-family: 微软雅黑; max-width: 800px; margin: 20px auto; padding: 20px; }
+        .section { margin: 20px 0; padding: 15px; border: 1px solid #eee; border-radius: 8px; }
+        h2 { color: #2c3e50; }
+        pre { background: #f8f9fa; padding: 10px; border-radius: 4px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <h1>JavaScript基础知识点练习</h1>
+
+    <!-- 1. 变量定义与类型 -->
+    <div class="section">
+        <h2>1. 变量定义与数据类型</h2>
+        <pre>
+// 变量定义（var/let/const）
+let name = "小明"; // 字符串
+const age = 20;    // 数字（常量，不可修改）
+var isStudent = true; // 布尔值
+let hobby = null;  // 空值
+let info;          // undefined（未赋值）
+
+// 打印结果到控制台
+console.log("姓名:", name, "类型:", typeof name);
+console.log("年龄:", age, "类型:", typeof age);
+console.log("是否学生:", isStudent, "类型:", typeof isStudent);
+        </pre>
+    </div>
+
+    <!-- 2. 表达式与运算符 -->
+    <div class="section">
+        <h2>2. 表达式与运算符</h2>
+        <pre>
+// 算术运算符
+let a = 10, b = 3;
+console.log("a + b =", a + b); // 13
+console.log("a - b =", a - b); // 7
+console.log("a * b =", a * b); // 30
+console.log("a / b =", a / b); // 3.333...
+console.log("a % b =", a % b); // 1（取余）
+
+// 比较运算符
+console.log("a > b:", a > b); // true
+console.log("a == 10:", a == 10); // true
+console.log("a === '10':", a === "10"); // false（严格相等，类型不同）
+
+// 逻辑运算符
+let x = true, y = false;
+console.log("x && y:", x && y); // false（与）
+console.log("x || y:", x || y); // true（或）
+console.log("!x:", !x); // false（非）
+        </pre>
+    </div>
+
+    <!-- 3. 流程控制 -->
+    <div class="section">
+        <h2>3. 流程控制语句</h2>
+        <pre>
+// if-else 条件判断
+let score = 85;
+if (score >= 90) {
+    console.log("优秀");
+} else if (score >= 80) {
+    console.log("良好");
+} else {
+    console.log("加油");
+}
+
+// for 循环
+console.log("for循环打印1-5:");
+for (let i = 1; i <= 5; i++) {
+    console.log(i);
+}
+
+// while 循环
+console.log("while循环打印1-3:");
+let j = 1;
+while (j <= 3) {
+    console.log(j);
+    j++;
+}
+
+// switch 分支
+let day = 3;
+switch(day) {
+    case 1: console.log("周一"); break;
+    case 2: console.log("周二"); break;
+    case 3: console.log("周三"); break;
+    default: console.log("其他");
+}
+        </pre>
+    </div>
+
+    <!-- 4. 函数 -->
+    <div class="section">
+        <h2>4. 函数定义与调用</h2>
+        <pre>
+// 普通函数
+function add(num1, num2) {
+    return num1 + num2;
+}
+console.log("add(5, 8) =", add(5, 8)); // 13
+
+// 匿名函数（箭头函数，ES6+）
+const multiply = (a, b) => a * b;
+console.log("multiply(4, 6) =", multiply(4, 6)); // 24
+
+// 函数参数默认值
+function greet(name = "访客") {
+    console.log("你好，" + name + "!");
+}
+greet(); // 你好，访客!
+greet("小红"); // 你好，小红!
+        </pre>
+    </div>
+
+    <script>
+        // 把上面所有代码放到这里，页面加载后自动执行，按F12打开控制台就能看到结果
+        // 1. 变量定义与类型
+        let name = "小明";
+        const age = 20;
+        var isStudent = true;
+        let hobby = null;
+        let info;
+
+        console.log("=== 1. 变量与类型 ===");
+        console.log("姓名:", name, "类型:", typeof name);
+        console.log("年龄:", age, "类型:", typeof age);
+        console.log("是否学生:", isStudent, "类型:", typeof isStudent);
+        console.log("爱好:", hobby, "类型:", typeof hobby);
+        console.log("info:", info, "类型:", typeof info);
+
+        // 2. 表达式与运算符
+        let a = 10, b = 3;
+        console.log("\n=== 2. 表达式与运算符 ===");
+        console.log("a + b =", a + b);
+        console.log("a - b =", a - b);
+        console.log("a * b =", a * b);
+        console.log("a / b =", a / b);
+        console.log("a % b =", a % b);
+        console.log("a > b:", a > b);
+        console.log("a == 10:", a == 10);
+        console.log("a === '10':", a === "10");
+
+        // 3. 流程控制
+        let score = 85;
+        console.log("\n=== 3. 流程控制 ===");
+        if (score >= 90) {
+            console.log("成绩：优秀");
+        } else if (score >= 80) {
+            console.log("成绩：良好");
+        } else {
+            console.log("成绩：加油");
+        }
+
+        console.log("for循环1-5:");
+        for (let i = 1; i <= 5; i++) {
+            console.log(i);
+        }
+
+        // 4. 函数
+        function add(num1, num2) {
+            return num1 + num2;
+        }
+        const multiply = (a, b) => a * b;
+        console.log("\n=== 4. 函数 ===");
+        console.log("add(5, 8) =", add(5, 8));
+        console.log("multiply(4, 6) =", multiply(4, 6));
+    </script>
+</body>
+</html>
